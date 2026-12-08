@@ -409,10 +409,12 @@ function barajarArray(array) {
     }
 }
 
+const DURACION_EXAMEN = 35 * 60 * 1000;
 let indicePregunta = 0;
 let inicioCronometro;
 let intervaloCronometro;
 let tiempoFinal;
+let finExamen;
 let modoActual = null;
 let respuestasExamen = [];
 let preguntasMarcadas = [];
@@ -444,6 +446,16 @@ function formatearTiempo(milisegundos) {
 }
 
 function actualizarCronometro() {
+    if (modoActual === 'examen' && tiempoFinal === null) {
+        const tiempoRestante = Math.max(0, finExamen - performance.now());
+        document.getElementById('cronometro').textContent =
+            `Tiempo restante: ${formatearTiempo(tiempoRestante)}`;
+        if (tiempoRestante === 0) {
+            mostrarResultados();
+        }
+        return;
+    }
+
     const tiempoTranscurrido = tiempoFinal ?? performance.now() - inicioCronometro;
     document.getElementById('cronometro').textContent =
         `Tiempo: ${formatearTiempo(tiempoTranscurrido)}`;
@@ -453,6 +465,9 @@ function iniciarCronometro() {
     clearInterval(intervaloCronometro);
     inicioCronometro = performance.now();
     tiempoFinal = null;
+    finExamen = modoActual === 'examen'
+        ? inicioCronometro + DURACION_EXAMEN
+        : null;
     actualizarCronometro();
     intervaloCronometro = setInterval(actualizarCronometro, 1000);
 }
@@ -714,6 +729,7 @@ function volverAInicio() {
     document.body.classList.remove('examen-activo');
     inicioCronometro = undefined;
     tiempoFinal = null;
+    finExamen = null;
     mostrarPantalla('pantalla-modos');
 }
 
