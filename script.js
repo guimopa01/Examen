@@ -409,12 +409,12 @@ function barajarArray(array) {
     }
 }
 
-const DURACION_EXAMEN = 35 * 60 * 1000;
 let indicePregunta = 0;
 let inicioCronometro;
 let intervaloCronometro;
 let tiempoFinal;
 let finExamen;
+let duracionExamenMinutos = 35;
 let modoActual = null;
 let respuestasExamen = [];
 let preguntasMarcadas = [];
@@ -451,7 +451,7 @@ function actualizarCronometro() {
         document.getElementById('cronometro').textContent =
             `Tiempo restante: ${formatearTiempo(tiempoRestante)}`;
         if (tiempoRestante === 0) {
-            mostrarResultados();
+            mostrarResultados(true);
         }
         return;
     }
@@ -466,7 +466,7 @@ function iniciarCronometro() {
     inicioCronometro = performance.now();
     tiempoFinal = null;
     finExamen = modoActual === 'examen'
-        ? inicioCronometro + DURACION_EXAMEN
+        ? inicioCronometro + duracionExamenMinutos * 60 * 1000
         : null;
     actualizarCronometro();
     intervaloCronometro = setInterval(actualizarCronometro, 1000);
@@ -484,6 +484,7 @@ function mostrarPantalla(id) {
     document.querySelectorAll('.pantalla').forEach(pantalla => {
         pantalla.hidden = pantalla.id !== id;
     });
+    document.body.classList.toggle('selector-duracion-activo', id === 'pantalla-duracion');
 }
 
 function iniciarCuestionario(modo) {
@@ -671,7 +672,7 @@ function actualizarBotonesNavegacion() {
         : 'Siguiente pregunta';
 }
 
-function mostrarResultados() {
+function mostrarResultados(tiempoAgotado = false) {
     detenerCronometro();
     document.body.classList.remove('examen-activo');
     const respuestasCorrectas = respuestasExamen.reduce((total, respuesta, index) => (
@@ -685,6 +686,9 @@ function mostrarResultados() {
         ((respuestasCorrectas - respuestasIncorrectas * 0.33) / preguntas.length) * 10
     );
 
+    const avisoTiempo = document.getElementById('aviso-tiempo');
+    avisoTiempo.hidden = !tiempoAgotado;
+    avisoTiempo.textContent = tiempoAgotado ? 'Tiempo agotado' : '';
     document.getElementById('resumen-resultados').innerText =
         `Tiempo: ${formatearTiempo(tiempoFinal)} · Aciertos: ${respuestasCorrectas}/${preguntas.length}`;
     document.getElementById('valor-nota').innerText =
@@ -735,6 +739,38 @@ function volverAInicio() {
 
 function repetirModo() {
     iniciarCuestionario(modoActual);
+}
+
+function iniciarExamenConDuracion(minutos) {
+    duracionExamenMinutos = minutos;
+    iniciarCuestionario('examen');
+}
+
+function mostrarSelectorDuracion() {
+    mostrarPantalla('pantalla-duracion');
+    document.getElementById('opciones-duracion').querySelector('button')?.focus();
+}
+
+function prepararOpcionesDuracion() {
+    const opciones = document.getElementById('opciones-duracion');
+
+    for (let minutos = 5; minutos <= 60; minutos += 5) {
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'opcion-duracion';
+        boton.setAttribute('aria-label', `Empezar examen de ${minutos} minutos`);
+
+        const valor = document.createElement('span');
+        valor.className = 'valor-duracion';
+        valor.textContent = minutos;
+        const unidad = document.createElement('span');
+        unidad.className = 'unidad-duracion';
+        unidad.textContent = 'min';
+
+        boton.append(valor, unidad);
+        boton.addEventListener('click', () => iniciarExamenConDuracion(minutos));
+        opciones.appendChild(boton);
+    }
 }
 
 function manejarAtajoTeclado(event) {
@@ -801,7 +837,11 @@ window.onload = function() {
     actualizarBotonTema(botonTema, temaOscuroGuardado);
     botonTema.addEventListener('click', alternarModoOscuro);
     document.getElementById('modo-normal').addEventListener('click', () => iniciarCuestionario('normal'));
-    document.getElementById('modo-examen').addEventListener('click', () => iniciarCuestionario('examen'));
+    prepararOpcionesDuracion();
+    document.getElementById('modo-examen').addEventListener('click', mostrarSelectorDuracion);
+    document.getElementById('volver-modos').addEventListener('click', () => {
+        mostrarPantalla('pantalla-modos');
+    });
     document.getElementById('previous-button').addEventListener('click', anteriorPregunta);
     document.getElementById('next-button').addEventListener('click', siguientePregunta);
     document.getElementById('marcar-pregunta').addEventListener('click', alternarMarcaPregunta);

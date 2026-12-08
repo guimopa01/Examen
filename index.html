@@ -28,7 +28,7 @@
                     <p>Ponte a prueba como si fuera un examen.</p>
                     <ul>
                         <li>Puedes cambiar tu respuesta y volver a preguntas anteriores.</li>
-                        <li>Tienes 35 minutos; al terminar, se mostrará una revisión completa.</li>
+                        <li>Elige el tiempo disponible; al terminar, se mostrará una revisión completa.</li>
                     </ul>
                     <button id="modo-examen" type="button">Empezar modo examen</button>
                 </article>
@@ -42,6 +42,37 @@
                         <li><kbd>Intro</kbd> o <kbd>Espacio</kbd> para avanzar.</li>
                     </ul>
                 </article>
+            </div>
+        </section>
+
+        <section id="pantalla-duracion" class="pantalla" hidden>
+            <div class="pagina-duracion">
+                <button id="volver-modos" class="volver-modos" type="button">
+                    <span aria-hidden="true">←</span>
+                    <span>Volver a modos</span>
+                </button>
+                <header class="encabezado-selector-duracion">
+                    <span class="icono-reloj-duracion" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="8.5"></circle>
+                            <path d="M12 7v5l3.5 2"></path>
+                        </svg>
+                    </span>
+                    <p class="etiqueta-duracion">Modo examen</p>
+                    <h2 id="titulo-selector-duracion">Elige la duración</h2>
+                    <p class="descripcion-duracion">Selecciona cuánto tiempo tendrás para completar el examen.</p>
+                </header>
+                <div class="panel-opciones-duracion">
+                    <div class="cabecera-opciones-duracion">
+                        <h3>Tiempo disponible</h3>
+                        <span>De 5 a 60 minutos</span>
+                    </div>
+                    <div id="opciones-duracion" class="opciones-duracion"></div>
+                </div>
+                <p class="ayuda-duracion">
+                    <span aria-hidden="true">i</span>
+                    El cronómetro empezará al seleccionar una duración.
+                </p>
             </div>
         </section>
 
@@ -77,6 +108,7 @@
 
         <section id="pantalla-resultados" class="pantalla" hidden>
             <h2>Resultados</h2>
+            <p id="aviso-tiempo" class="aviso-tiempo" role="status" hidden></p>
             <p id="resumen-resultados"></p>
             <p class="nota-final">Nota final: <strong id="valor-nota"></strong></p>
             <div id="revision-preguntas"></div>
