@@ -1,6 +1,6 @@
 const preguntas = [
   {
-    pregunta: "1. ¿Qué es una VPC (Virtual Private Cloud)?",
+    pregunta: "¿Qué es una VPC (Virtual Private Cloud)?",
     respuestas: [
       "Es una red virtual aislada dentro de la nube donde puedes definir direcciones IP, subredes, rutas y políticas de seguridad",
       "Es una red virtual aislada dentro de la región donde defines subredes y tablas de rutas, pero cuyo tráfico hacia Internet y las reglas de cortafuegos se gestionan siempre de forma global fuera de la red",
@@ -11,7 +11,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "2. ¿Cuál de las siguientes no es una característica de una VPC?",
+    pregunta: "¿Cuál de las siguientes no es una característica de una VPC?",
     respuestas: [
       "Aislar recursos en capas según seguridad y acceso",
       "Controlar el tráfico entre recursos y hacia Internet",
@@ -22,7 +22,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "3. ¿Para qué es ideal una subred privada?",
+    pregunta: "¿Para qué es ideal una subred privada?",
     respuestas: [
       "Para exponer páginas web",
       "Para alojar recursos que no deben ser expuestos",
@@ -33,7 +33,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "4. ¿Qué es una subred pública?",
+    pregunta: "¿Qué es una subred pública?",
     respuestas: [
       "Aquella asociada a una ruta que pasa por un IGW",
       "Aquella que no tiene ninguna ruta hacia el exterior",
@@ -44,7 +44,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "5. ¿Qué es una subred privada?",
+    pregunta: "¿Qué es una subred privada?",
     respuestas: [
       "Aquella que no tiene una ruta hacia el exterior",
       "Aquella asociada a una ruta que pasa por un IGW",
@@ -55,7 +55,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "6. ¿Qué pasa si una VPC no tiene un Internet Gateway (IGW)?",
+    pregunta: "¿Qué pasa si una VPC no tiene un Internet Gateway (IGW)?",
     respuestas: [
       "Las instancias privadas se pueden conectar a Internet",
       "Las VPC sin un IGW no tienen acceso a Internet",
@@ -66,7 +66,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "7. ¿Cómo viene configurada una VPC por defecto?",
+    pregunta: "¿Cómo viene configurada una VPC por defecto?",
     respuestas: [
       "Viene sin IGW y obliga a crearlo manualmente y configurar lo necesario para poder tener acceso a Internet",
       "Con IGW, aunque se tienen que habilitar las configuraciones en las instancias para el acceso a Internet",
@@ -77,7 +77,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "8. En las tablas de rutas, ¿qué representa la ruta 0.0.0.0/0 → IGW en una subred pública?",
+    pregunta: "En las tablas de rutas, ¿qué representa la ruta 0.0.0.0/0 → IGW en una subred pública?",
     respuestas: [
       "Que todo el tráfico se bloquea y se envía a una subred privada para que todo el tráfico se guarde localmente",
       "Que todo el tráfico no local se envía hacia Internet a través del Internet Gateway indicado",
@@ -88,7 +88,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "9. ¿Por qué los Internet Gateway van asociados a las VPC?",
+    pregunta: "¿Por qué los Internet Gateway van asociados a las VPC?",
     respuestas: [
       "Para hacer posible la comunicación con Internet",
       "Para bloquear el tráfico de Internet",
@@ -99,7 +99,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "10. ¿Para qué se utilizan las tablas de rutas?",
+    pregunta: "¿Para qué se utilizan las tablas de rutas?",
     respuestas: [
       "Para determinar cómo sale el tráfico de cada subred",
       "Para asignar direcciones IP públicas fijas a cada instancia EC2",
@@ -110,7 +110,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "11. ¿Qué es una IP elástica (EIP)?",
+    pregunta: "¿Qué es una IP elástica (EIP)?",
     respuestas: [
       "Es una IP privada que cambia cada vez que se reinicia la instancia",
       "Es una IP pública que no cambia hasta eliminarla",
@@ -121,7 +121,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "12. ¿Cuándo no son útiles las IP elásticas?",
+    pregunta: "¿Cuándo no son útiles las IP elásticas?",
     respuestas: [
       "Tener una IP pública para una instancia o un servicio",
       "Asociar a una NAT Gateway para salir a Internet",
@@ -132,7 +132,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "13. ¿Cuál es la opción incorrecta cuando creas y usas una IP elástica (EIP)?",
+    pregunta: "¿Cuál es la opción incorrecta cuando creas y usas una IP elástica (EIP)?",
     respuestas: [
       "AWS te asigna una y la reserva para tu cuenta",
       "Puedes asociarla a una instancia EC2, a una NAT Gateway o a otros servicios",
@@ -143,7 +143,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "14. ¿Qué advertencia importante se destaca sobre el coste de una EIP?",
+    pregunta: "¿Qué advertencia importante se destaca sobre el coste de una EIP?",
     respuestas: [
       "Es totalmente gratuita indefinidamente, aunque no esté asociada a ningún recurso",
       "Consume dinero solo por existir",
@@ -154,7 +154,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "15. ¿Diferencia principal entre IP pública y EIP?",
+    pregunta: "¿Diferencia principal entre IP pública y EIP?",
     respuestas: [
       "La IP pública cambia al reiniciar y no se puede reasignar. La EIP todo lo contrario",
       "La IP pública no cambia al reiniciar y se puede reasignar. La EIP todo lo contrario",
@@ -165,7 +165,7 @@ const preguntas = [
   },
 
   {
-    pregunta: "16. ¿Desde dónde podemos crear una EIP?",
+    pregunta: "¿Desde dónde podemos crear una EIP?",
     respuestas: [
       "Solo desde el servicio IAM",
       "Solo desde EC2",
@@ -179,7 +179,7 @@ const preguntas = [
   },
 
   {
-  pregunta: "17. ¿Diferencia entre Internet Gateway y NAT Gateway?",
+  pregunta: "¿Diferencia entre Internet Gateway y NAT Gateway?",
   respuestas: [
     "IGW da acceso a Internet a subredes públicas y el NAT a las privadas",
     "IGW da acceso a Internet a subredes privadas y el NAT a las públicas",
@@ -190,7 +190,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "18. ¿Cómo es el funcionamiento básico del NAT Gateway y por qué la subred privada no sale directamente a Internet?",
+  pregunta: "¿Cómo es el funcionamiento básico del NAT Gateway y por qué la subred privada no sale directamente a Internet?",
   respuestas: [
     "Se ubica en subred pública con EIP; la privada envía el tráfico al NAT y este al IGW para salir a Internet sin exponer la privada",
     "Se ubica en subred privada con EIP; la privada envía el tráfico directo al IGW y recibe conexiones entrantes desde Internet",
@@ -201,7 +201,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "19. En una NAT Gateway, ¿qué ruta tendrá habitualmente la tabla de rutas de la subred privada?",
+  pregunta: "En una NAT Gateway, ¿qué ruta tendrá habitualmente la tabla de rutas de la subred privada?",
   respuestas: [
     "0.0.0.0/0 → IGW",
     "0.0.0.0/0 → NAT",
@@ -212,7 +212,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "20. ¿Cómo fluye la petición al instalar MySQL desde una EC2 en una subred privada con NAT Gateway?",
+  pregunta: "¿Cómo fluye la petición al instalar MySQL desde una EC2 en una subred privada con NAT Gateway?",
   respuestas: [
     "La EC2 privada envía la petición directamente al IGW sin pasar por el NAT Gateway",
     "La ruta 0.0.0.0/0 redirige al NAT Gateway, este envía la petición a Internet vía IGW y la respuesta vuelve sin exponer la EC2 privada",
@@ -223,7 +223,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "21. ¿A qué nivel actúan y cómo evalúan las reglas por defecto los SG y NACL?",
+  pregunta: "¿A qué nivel actúan y cómo evalúan las reglas por defecto los SG y NACL?",
   respuestas: [
     "SG: actúa a nivel de instancia, tiene todo el tráfico denegado por defecto y tiene reglas ALLOW. NACL: actúan a nivel de subred, tienen todo permitido por defecto y reglas ALLOW/DENY",
     "SG: actúa a nivel de instancia, tiene todo permitido por defecto y reglas ALLOW/DENY. NACL: actúan a nivel de subred, tienen todo el tráfico denegado por defecto y reglas ALLOW",
@@ -234,7 +234,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "22. ¿Qué tipo de filtro tienen los SG y NACL?",
+  pregunta: "¿Qué tipo de filtro tienen los SG y NACL?",
   respuestas: [
     "SG (Stateful) y NACL (Stateless)",
     "SG (Stateless) y NACL (Stateful)",
@@ -245,7 +245,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "23. ¿Cómo es la direccionalidad y prioridad en los SG y NACL?",
+  pregunta: "¿Cómo es la direccionalidad y prioridad en los SG y NACL?",
   respuestas: [
     "SG inbound y sin orden de prioridad. NACL inbound/outbound y prioridad por orden numérico",
     "SG inbound/outbound y sin orden de prioridad. NACL inbound y prioridad por orden numérico",
@@ -256,7 +256,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "24. ¿Cómo es la granularidad típica en SG y NACL?",
+  pregunta: "¿Cómo es la granularidad típica en SG y NACL?",
   respuestas: [
     "SG más precisa (grupo de instancias) y NACL global (todas las instancias de la subred)",
     "SG más global (todas las instancias) y NACL más precisa (grupo de instancias de la subred)",
@@ -267,7 +267,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "25. ¿Cómo es la flexibilidad en los SG y NACL?",
+  pregunta: "¿Cómo es la flexibilidad en los SG y NACL?",
   respuestas: [
     "SG puede asignarse a muchas instancias y NACL solo a una por subred",
     "NACL puede asignarse a varias instancias y SG solo puede usarse una vez",
@@ -278,7 +278,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "26. ¿Caso de uso típico en SG y NACL?",
+  pregunta: "¿Caso de uso típico en SG y NACL?",
   respuestas: [
     "SG: definir accesos de servicios y NACL: bloquear IP concretas o aplicar filtros generales de subred",
     "SG: bloquear explícitamente una IP concreta y NACL: asignar una IP pública elástica",
@@ -289,7 +289,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "27. Ejemplo práctico de uso conjunto de SG y NACL (Defense in Depth) en la capa web. ¿Qué configuración corresponde a esta capa?",
+  pregunta: "Ejemplo práctico de uso conjunto de SG y NACL (Defense in Depth) en la capa web. ¿Qué configuración corresponde a esta capa?",
   respuestas: [
     "NACL privada, permite HTTP/HTTPS desde cualquier lugar y SSH desde una IP fija",
     "NACL privada, permite HTTP/HTTPS desde cualquier lugar y SSH desde cualquier IP",
@@ -300,7 +300,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "28. Ejemplo práctico de uso conjunto de SG y NACL (Defense in Depth) en la capa app. ¿Qué configuración corresponde a esta capa?",
+  pregunta: "Ejemplo práctico de uso conjunto de SG y NACL (Defense in Depth) en la capa app. ¿Qué configuración corresponde a esta capa?",
   respuestas: [
     "NACL pública, permite tráfico solo desde SG-Web al puerto 8080",
     "NACL pública, permite tráfico desde cualquier origen al puerto 8080",
@@ -311,7 +311,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "29. Ejemplo práctico de uso conjunto de SG y NACL (Defense in Depth) en la capa DB. ¿Qué configuración corresponde a esta capa?",
+  pregunta: "Ejemplo práctico de uso conjunto de SG y NACL (Defense in Depth) en la capa DB. ¿Qué configuración corresponde a esta capa?",
   respuestas: [
     "NACL pública, permite MySQL (3306) solo desde SG-App",
     "NACL pública, permite MySQL (3306) desde SG-Web y SG-App",
@@ -322,7 +322,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "30. ¿Qué es Lambda?",
+  pregunta: "¿Qué es Lambda?",
   respuestas: [
     "Servicio serverless de funciones pequeñas que se ejecutan ante eventos sin gestionar servidores",
     "Máquina virtual EC2 con sistema operativo manual para bases de datos",
@@ -333,7 +333,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "31. ¿De qué se encarga Lambda y cuáles son sus puntos fuertes?",
+  pregunta: "¿De qué se encarga Lambda y cuáles son sus puntos fuertes?",
   respuestas: [
     "Escalado automático, gestión de infraestructura, pago por tiempo de uso y fácil integración con otros servicios",
     "Escalado manual, gestión de infraestructura, pago por tiempo de uso y fácil integración con otros servicios",
@@ -344,7 +344,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "32. ¿Cuál no es un ejemplo de uso de Lambda?",
+  pregunta: "¿Cuál no es un ejemplo de uso de Lambda?",
   respuestas: [
     "Subida de un archivo a S3",
     "Llamada a una API mediante API Gateway",
@@ -355,7 +355,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "33. ¿Cuál no es una característica que condiciona el diseño de Lambda?",
+  pregunta: "¿Cuál no es una característica que condiciona el diseño de Lambda?",
   respuestas: [
     "Funciones stateless",
     "Tiempo de ejecución limitado",
@@ -366,7 +366,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "34. ¿Con cuál de estos servicios no se puede integrar Lambda?",
+  pregunta: "¿Con cuál de estos servicios no se puede integrar Lambda?",
   respuestas: [
     "S3",
     "API Gateway",
@@ -378,7 +378,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "35. ¿Para qué se utiliza la integración con CloudWatch?",
+  pregunta: "¿Para qué se utiliza la integración con CloudWatch?",
   respuestas: [
     "Ejecutar funciones en horarios programados o en reacción a eventos del sistema",
     "Exponer la función como endpoint HTTP/REST",
@@ -389,7 +389,7 @@ const preguntas = [
 },
 
 {
-  pregunta: "36. ¿Qué es el rol de ejecución de una función Lambda?",
+  pregunta: "¿Qué es el rol de ejecución de una función Lambda?",
   respuestas: [
     "Una identidad de IAM que otorga permisos a la función para acceder a otros servicios",
     "Es un tipo de clave que tiene que utilizar la función Lambda para poder acceder a otros servicios",
@@ -409,24 +409,27 @@ function barajarArray(array) {
     }
 }
 
-// Barajar el orden de las preguntas
-barajarArray(preguntas);
-
-// Barajar las respuestas dentro de cada pregunta y actualizar la respuesta correcta
-preguntas.forEach(pregunta => {
-    const respuestas = [...pregunta.respuestas];
-    const correcta = pregunta.correcta;
-    barajarArray(respuestas);
-    pregunta.correcta = respuestas.indexOf(pregunta.respuestas[correcta]);
-    pregunta.respuestas = respuestas;
-});
-
 let indicePregunta = 0;
-let preguntaActual = 1;
-let respuestasCorrectas = 0;
 let inicioCronometro;
 let intervaloCronometro;
 let tiempoFinal;
+let modoActual = null;
+let respuestasExamen = [];
+let preguntasMarcadas = [];
+
+function prepararPreguntas() {
+    barajarArray(preguntas);
+
+    preguntas.forEach(pregunta => {
+        const respuestas = pregunta.respuestas.map((texto, index) => ({
+            texto,
+            correcta: index === pregunta.correcta
+        }));
+        barajarArray(respuestas);
+        pregunta.respuestas = respuestas.map(respuesta => respuesta.texto);
+        pregunta.correcta = respuestas.findIndex(respuesta => respuesta.correcta);
+    });
+}
 
 function formatearTiempo(milisegundos) {
     const segundosTotales = Math.floor(milisegundos / 1000);
@@ -462,36 +465,131 @@ function detenerCronometro() {
     }
 }
 
-// Función para mostrar la pregunta y las respuestas
-function mostrarPregunta() {
-    const preguntaContainer = document.getElementById('pregunta');
-    const respuestasContainer = document.getElementById('respuestas-container');
-    const inputContainer = document.getElementById('input-container');
-    const respuestaBox = document.getElementById('respuesta-box');
-    const respuestaText = document.getElementById('respuesta-text');
-    const contadorPregunta = document.getElementById('contador-pregunta');
-
-    preguntaContainer.innerText = preguntas[indicePregunta].pregunta;
-    respuestasContainer.innerHTML = '';
-    respuestaBox.style.display = 'none';
-    contadorPregunta.innerText = `Pregunta ${preguntaActual} de ${preguntas.length}`;
-    inputContainer.style.display = 'none';
-
-    preguntas[indicePregunta].respuestas.forEach((respuesta, index) => {
-        const respuestaElement = document.createElement('div');
-        respuestaElement.classList.add('respuesta');
-        respuestaElement.innerText = respuesta;
-        respuestaElement.onclick = () => seleccionarRespuesta(index);
-        respuestasContainer.appendChild(respuestaElement);
+function mostrarPantalla(id) {
+    document.querySelectorAll('.pantalla').forEach(pantalla => {
+        pantalla.hidden = pantalla.id !== id;
     });
 }
 
-// Función para seleccionar la respuesta
-function seleccionarRespuesta(respuestaUsuario) {
-    const respuestaBox = document.getElementById('respuesta-box');
+function iniciarCuestionario(modo) {
+    modoActual = modo;
+    indicePregunta = 0;
+    respuestasExamen = Array(preguntas.length).fill(null);
+    preguntasMarcadas = Array(preguntas.length).fill(false);
+    const esExamen = modo === 'examen';
+    document.body.classList.toggle('examen-activo', esExamen);
+    document.getElementById('pantalla-quiz').classList.toggle('modo-examen', esExamen);
+    document.getElementById('navegacion-examen').hidden = !esExamen;
+    document.getElementById('marcar-pregunta').hidden = !esExamen;
+    prepararPreguntas();
+    mostrarPantalla('pantalla-quiz');
+    iniciarCronometro();
+    mostrarPregunta();
+}
+
+function mostrarPregunta() {
+    const respuestasContainer = document.getElementById('respuestas-container');
     const respuestaText = document.getElementById('respuesta-text');
+    const contadorPregunta = document.getElementById('contador-pregunta');
+    const botonMarca = document.getElementById('marcar-pregunta');
+    const pregunta = preguntas[indicePregunta];
+    const marcada = preguntasMarcadas[indicePregunta];
+
+    document.getElementById('pregunta').innerText = pregunta.pregunta;
+    respuestasContainer.innerHTML = '';
+    respuestaText.hidden = true;
+    respuestaText.innerText = '';
+    contadorPregunta.innerText = `Pregunta ${indicePregunta + 1} de ${preguntas.length}`;
+    botonMarca.classList.toggle('activa', marcada);
+    botonMarca.setAttribute('aria-pressed', marcada);
+    botonMarca.textContent = marcada ? 'Quitar marca' : 'Marcar para revisar';
+
+    pregunta.respuestas.forEach((respuesta, index) => {
+        const respuestaElement = document.createElement('button');
+        respuestaElement.type = 'button';
+        respuestaElement.classList.add('respuesta');
+        respuestaElement.setAttribute('aria-label', `Opción ${index + 1}: ${respuesta}`);
+        const numeroRespuesta = document.createElement('span');
+        numeroRespuesta.className = 'numero-respuesta';
+        numeroRespuesta.setAttribute('aria-hidden', 'true');
+        numeroRespuesta.innerText = index + 1;
+        const textoRespuesta = document.createElement('span');
+        textoRespuesta.className = 'texto-respuesta';
+        textoRespuesta.innerText = respuesta;
+        respuestaElement.append(numeroRespuesta, textoRespuesta);
+        respuestaElement.onclick = () => seleccionarRespuesta(index);
+        if (modoActual === 'examen') {
+            const seleccionada = respuestasExamen[indicePregunta] === index;
+            respuestaElement.classList.toggle('selected', seleccionada);
+            respuestaElement.setAttribute('aria-pressed', seleccionada);
+        }
+        respuestasContainer.appendChild(respuestaElement);
+    });
+
+    if (modoActual === 'examen') {
+        renderizarNavegacionExamen();
+    }
+    actualizarBotonesNavegacion();
+}
+
+function renderizarNavegacionExamen() {
+    const listaPreguntas = document.getElementById('lista-preguntas');
+    listaPreguntas.innerHTML = '';
+
+    preguntas.forEach((_, index) => {
+        const respondida = respuestasExamen[index] !== null;
+        const marcada = preguntasMarcadas[index];
+        const esActual = index === indicePregunta;
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'pregunta-nav';
+        boton.textContent = index + 1;
+        boton.classList.toggle('respondida', respondida);
+        boton.classList.toggle('marcada', marcada);
+        boton.classList.toggle('actual', esActual);
+        boton.setAttribute(
+            'aria-label',
+            `Pregunta ${index + 1}${respondida ? ', respondida' : ', sin responder'}${marcada ? ', marcada para revisar' : ''}${esActual ? ', actual' : ''}`
+        );
+        if (esActual) {
+            boton.setAttribute('aria-current', 'step');
+        }
+        boton.onclick = () => {
+            indicePregunta = index;
+            mostrarPregunta();
+        };
+        listaPreguntas.appendChild(boton);
+    });
+}
+
+function alternarMarcaPregunta() {
+    if (modoActual !== 'examen') {
+        return;
+    }
+
+    preguntasMarcadas[indicePregunta] = !preguntasMarcadas[indicePregunta];
+    mostrarPregunta();
+}
+
+function seleccionarRespuesta(respuestaUsuario) {
+    if (modoActual === 'examen') {
+        respuestasExamen[indicePregunta] = respuestaUsuario;
+        mostrarPregunta();
+        return;
+    }
+
+    if (modoActual !== 'normal') {
+        return;
+    }
+
+    if (respuestasExamen[indicePregunta] !== null) {
+        return;
+    }
+
+    respuestasExamen[indicePregunta] = respuestaUsuario;
     const respuestasContainer = document.getElementById('respuestas-container');
     const respuestaCorrecta = preguntas[indicePregunta].correcta;
+    const respuestaText = document.getElementById('respuesta-text');
     const opciones = respuestasContainer.children;
 
     for (let i = 0; i < opciones.length; i++) {
@@ -501,65 +599,199 @@ function seleccionarRespuesta(respuestaUsuario) {
             opciones[i].classList.add('incorrecta');
         }
         opciones[i].onclick = null;
+        opciones[i].disabled = true;
     }
 
     if (respuestaUsuario === respuestaCorrecta) {
         respuestaText.innerText = "¡Correcto!";
-        respuestasCorrectas++;
     } else {
-        respuestaText.innerText = `Incorrecto. Respuesta correcta: ${preguntas[indicePregunta].respuestas[respuestaCorrecta]}`;
+        respuestaText.innerText = "Incorrecto";
     }
 
-    respuestaBox.style.display = 'block';
+    respuestaText.hidden = false;
 
     if (indicePregunta === preguntas.length - 1) {
         detenerCronometro();
     }
 }
 
-// Función para avanzar a la siguiente pregunta
 function siguientePregunta() {
-    indicePregunta++;
-    preguntaActual++;
+    if (modoActual === 'examen') {
+        if (indicePregunta === preguntas.length - 1) {
+            mostrarResultados();
+            return;
+        }
 
-    if (indicePregunta < preguntas.length) {
+        indicePregunta++;
         mostrarPregunta();
-    } else {
+        return;
+    }
+
+    if (indicePregunta === preguntas.length - 1) {
         detenerCronometro();
-        alert(`Has completado todas las preguntas.\nRespuestas correctas: ${respuestasCorrectas} / ${preguntas.length}\nTiempo: ${formatearTiempo(tiempoFinal)}`);
-        // Reiniciar el cuestionario
-        indicePregunta = 0;
-        preguntaActual = 1;
-        respuestasCorrectas = 0;
-        barajarArray(preguntas); // Rebarajar preguntas
-        preguntas.forEach(pregunta => {
-            const respuestas = [...pregunta.respuestas];
-            const correcta = pregunta.correcta;
-            barajarArray(respuestas);
-            pregunta.correcta = respuestas.indexOf(pregunta.respuestas[correcta]);
-            pregunta.respuestas = respuestas;
-        });
-        iniciarCronometro();
+        mostrarResultados();
+        return;
+    }
+
+    indicePregunta++;
+    mostrarPregunta();
+}
+
+function anteriorPregunta() {
+    if (modoActual === 'examen' && indicePregunta > 0) {
+        indicePregunta--;
         mostrarPregunta();
     }
 }
 
-// Inicializar la primera pregunta al cargar la página
+function actualizarBotonesNavegacion() {
+    const anterior = document.getElementById('previous-button');
+    const siguiente = document.getElementById('next-button');
+    const esExamen = modoActual === 'examen';
+
+    anterior.hidden = !esExamen;
+    anterior.disabled = indicePregunta === 0;
+    siguiente.textContent = esExamen && indicePregunta === preguntas.length - 1
+        ? 'Finalizar examen'
+        : 'Siguiente pregunta';
+}
+
+function mostrarResultados() {
+    detenerCronometro();
+    document.body.classList.remove('examen-activo');
+    const respuestasCorrectas = respuestasExamen.reduce((total, respuesta, index) => (
+        total + (respuesta === preguntas[index].correcta ? 1 : 0)
+    ), 0);
+    const respuestasIncorrectas = respuestasExamen.reduce((total, respuesta, index) => (
+        total + (respuesta !== null && respuesta !== preguntas[index].correcta ? 1 : 0)
+    ), 0);
+    const notaSobreDiez = Math.max(
+        0,
+        ((respuestasCorrectas - respuestasIncorrectas * 0.33) / preguntas.length) * 10
+    );
+
+    document.getElementById('resumen-resultados').innerText =
+        `Tiempo: ${formatearTiempo(tiempoFinal)} · Aciertos: ${respuestasCorrectas}/${preguntas.length}`;
+    document.getElementById('valor-nota').innerText =
+        `${notaSobreDiez.toFixed(2).replace('.', ',')} / 10`;
+
+    const revision = document.getElementById('revision-preguntas');
+    revision.innerHTML = '';
+
+    preguntas.forEach((pregunta, index) => {
+        const esCorrecta = respuestasExamen[index] === pregunta.correcta;
+        const tarjeta = document.createElement('article');
+        tarjeta.className = `review-question ${esCorrecta ? 'correcta' : 'incorrecta'}`;
+
+        const encabezado = document.createElement('div');
+        encabezado.className = 'review-heading';
+        const marca = document.createElement('span');
+        marca.className = 'review-mark';
+        marca.setAttribute('aria-label', esCorrecta ? 'Correcta' : 'Incorrecta');
+        marca.innerText = esCorrecta ? '✓' : '✗';
+        const textoPregunta = document.createElement('strong');
+        textoPregunta.innerText = pregunta.pregunta;
+        encabezado.append(marca, textoPregunta);
+        tarjeta.appendChild(encabezado);
+
+        const respuestaUsuario = respuestasExamen[index];
+        const textoRespuesta = document.createElement('p');
+        textoRespuesta.innerText = `Tu respuesta: ${respuestaUsuario === null
+            ? 'Sin responder'
+            : pregunta.respuestas[respuestaUsuario]}`;
+        const textoCorrecta = document.createElement('p');
+        textoCorrecta.innerText = `Respuesta correcta: ${pregunta.respuestas[pregunta.correcta]}`;
+        tarjeta.append(textoRespuesta, textoCorrecta);
+        revision.appendChild(tarjeta);
+    });
+
+    mostrarPantalla('pantalla-resultados');
+}
+
+function volverAInicio() {
+    clearInterval(intervaloCronometro);
+    modoActual = null;
+    document.body.classList.remove('examen-activo');
+    inicioCronometro = undefined;
+    tiempoFinal = null;
+    mostrarPantalla('pantalla-modos');
+}
+
+function repetirModo() {
+    iniciarCuestionario(modoActual);
+}
+
+function manejarAtajoTeclado(event) {
+    if (
+        modoActual === null ||
+        document.getElementById('pantalla-quiz').hidden ||
+        event.repeat ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+    ) {
+        return;
+    }
+
+    const numeroPulsado = /^[1-9]$/.test(event.key)
+        ? Number(event.key)
+        : /^Numpad[1-9]$/.test(event.code)
+            ? Number(event.code.slice(-1))
+            : 0;
+
+    if (numeroPulsado > 0) {
+        const opciones = document.getElementById('respuestas-container').children;
+        if (
+            numeroPulsado > opciones.length ||
+            (modoActual === 'normal' && respuestasExamen[indicePregunta] !== null)
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        seleccionarRespuesta(numeroPulsado - 1);
+        return;
+    }
+
+    const avanzar = event.key === 'Enter' ||
+        event.code === 'NumpadEnter' ||
+        event.key === ' ' ||
+        event.code === 'Space';
+    if (!avanzar) {
+        return;
+    }
+
+    const botonEnFoco = event.target.closest?.('button');
+    const respuestaEnFoco = event.target.closest?.('.respuesta');
+    if (botonEnFoco && !respuestaEnFoco) {
+        return;
+    }
+
+    event.preventDefault();
+    siguientePregunta();
+}
+
 window.onload = function() {
-  let temaOscuroGuardado = false;
-  const botonTema = document.getElementById('theme-toggle');
+    let temaOscuroGuardado = false;
+    const botonTema = document.getElementById('theme-toggle');
 
-  try {
-    temaOscuroGuardado = localStorage.getItem('modo-oscuro') === 'true';
-  } catch (error) {
-    // El tema sigue siendo alternable aunque el navegador bloquee el almacenamiento.
-  }
+    try {
+        temaOscuroGuardado = localStorage.getItem('modo-oscuro') === 'true';
+    } catch (error) {
+        // El tema sigue siendo alternable aunque el navegador bloquee el almacenamiento.
+    }
 
-  document.body.classList.toggle('modo-oscuro', temaOscuroGuardado);
-  actualizarBotonTema(botonTema, temaOscuroGuardado);
-  botonTema.addEventListener('click', alternarModoOscuro);
-  iniciarCronometro();
-  mostrarPregunta();
+    document.body.classList.toggle('modo-oscuro', temaOscuroGuardado);
+    actualizarBotonTema(botonTema, temaOscuroGuardado);
+    botonTema.addEventListener('click', alternarModoOscuro);
+    document.getElementById('modo-normal').addEventListener('click', () => iniciarCuestionario('normal'));
+    document.getElementById('modo-examen').addEventListener('click', () => iniciarCuestionario('examen'));
+    document.getElementById('previous-button').addEventListener('click', anteriorPregunta);
+    document.getElementById('next-button').addEventListener('click', siguientePregunta);
+    document.getElementById('marcar-pregunta').addEventListener('click', alternarMarcaPregunta);
+    document.getElementById('menu-button').addEventListener('click', volverAInicio);
+    document.getElementById('restart-button').addEventListener('click', repetirModo);
+    document.addEventListener('keydown', manejarAtajoTeclado);
 };
 
 function alternarModoOscuro() {

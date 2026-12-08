@@ -9,19 +9,83 @@
 <body>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Modo Xavi OFF</button>
     <h1>Preguntas Examen</h1>
-    <p id="cronometro" role="timer" aria-live="off">Tiempo: 00:00</p>
-    <div id="pregunta-container">
-        <p id="pregunta"></p>
-        <div class="grid" id="respuestas-container"></div>
-    </div>
-    <div id="contador-pregunta"></div>
-    <div class="input-container" id="input-container" style="display: none;">
-        <textarea id="input-box" class="input-box" placeholder="Escribe tu respuesta aquí..."></textarea>
-        <div class="respuesta-box" id="respuesta-box" style="display: none;">
-            <p id="respuesta-text"></p>
-        </div>
-    </div>
-    <button id="next-button" onclick="siguientePregunta()">Siguiente Pregunta</button>
+    <main>
+        <section id="pantalla-modos" class="pantalla">
+            <h2>Elige un modo</h2>
+            <div class="opciones-modo">
+                <article class="tarjeta-modo">
+                    <h3>Modo normal</h3>
+                    <p>Practica con corrección inmediata para aprender mientras respondes.</p>
+                    <ul>
+                        <li>Descubres al instante si has acertado.</li>
+                        <li>Ves la respuesta correcta después de cada pregunta.</li>
+                        <li>Avanzas pregunta a pregunta con cronómetro.</li>
+                    </ul>
+                    <button id="modo-normal" type="button">Empezar modo normal</button>
+                </article>
+                <article class="tarjeta-modo">
+                    <h3>Modo examen</h3>
+                    <p>Ponte a prueba como si fuera un examen.</p>
+                    <ul>
+                        <li>Puedes cambiar tu respuesta y volver a preguntas anteriores.</li>
+                        <li>Al terminar se mostrara una revisión completa.</li>
+                    </ul>
+                    <button id="modo-examen" type="button">Empezar modo examen</button>
+                </article>
+                <article class="tarjeta-modo tarjeta-atajos">
+                    <div>
+                        <h3>Atajos de teclado</h3>
+                        <p>Disponibles en los dos modos.</p>
+                    </div>
+                    <ul>
+                        <li><kbd>1–9</kbd> o las teclas del numpad para elegir una opción.</li><br>
+                        <li><kbd>Intro</kbd> o <kbd>Espacio</kbd> para avanzar.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="pantalla-quiz" class="pantalla" hidden>
+            <p id="cronometro" role="timer" aria-live="off">Tiempo: 00:00</p>
+            <div class="quiz-layout">
+                <div id="pregunta-container">
+                    <div class="pregunta-meta">
+                        <button id="marcar-pregunta" class="boton-marca" type="button" aria-pressed="false" hidden>Marcar para revisar</button>
+                    </div>
+                    <p id="pregunta"></p>
+                    <div class="grid" id="respuestas-container"></div>
+                    <p id="respuesta-text" class="feedback" hidden></p>
+                </div>
+                <aside id="navegacion-examen" class="panel-navegacion" aria-label="Navegación del examen" hidden>
+                    <h2>Preguntas</h2>
+                    <div id="lista-preguntas" class="lista-preguntas"></div>
+                    <div class="leyenda-navegacion">
+                        <div><span class="indicador respondida"></span>Respondida</div>
+                        <div><span class="indicador marcada"></span>Marcada</div>
+                        <div><span class="indicador respondida-marcada"></span>Respondida y marcada</div>
+                    </div>
+                </aside>
+            </div>
+            <div class="quiz-footer">
+                <div id="contador-pregunta"></div>
+                <div class="navegacion">
+                    <button id="previous-button" type="button" hidden>Pregunta anterior</button>
+                    <button id="next-button" type="button">Siguiente pregunta</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="pantalla-resultados" class="pantalla" hidden>
+            <h2>Resultados</h2>
+            <p id="resumen-resultados"></p>
+            <p class="nota-final">Nota final: <strong id="valor-nota"></strong></p>
+            <div id="revision-preguntas"></div>
+            <div class="navegacion">
+                <button id="menu-button" type="button">Elegir modo</button>
+                <button id="restart-button" type="button">Repetir modo</button>
+            </div>
+        </section>
+    </main>
     <script src="script.js"></script>
 </body>
 </html>
