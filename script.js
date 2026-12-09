@@ -123,10 +123,10 @@ const preguntas = [
   {
     pregunta: "¿Cuándo no son útiles las IP elásticas?",
     respuestas: [
-      "Tener una IP pública para una instancia o un servicio",
-      "Asociar a una NAT Gateway para salir a Internet",
-      "Sustituir una instancia sin cambiar su dirección IP pública",
-      "Evitar configurar las reglas de red"
+      "Cuando necesitas una IP pública fija para una instancia o un servicio",
+      "Cuando la asocias a una NAT Gateway para que salga a Internet",
+      "Cuando sustituyes una instancia sin cambiar su dirección IP pública",
+      "Cuando quieres dirigir el tráfico de red entre subredes dentro de una VPC"
     ],
     correcta: 3
   },
